@@ -6,11 +6,14 @@
   "description": "Pre-draw withdrawal audit board: 5-of-100 draw, fixed 80,000-session replay, segment fairness checks",
   "scripts": {
     "generate": "node scripts/generate.mjs",
+    "generate:teaching": "node scripts/generate-teaching.mjs",
     "verify": "node scripts/verify.mjs",
+    "verify:teaching": "node scripts/verify-teaching.mjs",
     "bench": "node scripts/benchmark.mjs",
+    "bench:teaching": "node scripts/benchmark-teaching.mjs",
     "serve": "node scripts/serve.mjs",
     "start": "node scripts/serve.mjs",
-    "test": "node --test --test-concurrency=1 test/audit.test.mjs"
+    "test": "node --test --test-concurrency=1 test/audit.test.mjs test/teaching.test.mjs"
   },
   "engines": {
     "node": ">=20"

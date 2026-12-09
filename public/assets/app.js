@@ -2,6 +2,8 @@ const SCENARIOS = ["withdrawn", "never"];
 const TOTAL_ROWS = 10;
 const TOTAL_COLS = 10;
 
+import { initTeaching } from "./teaching.js";
+
 const el = (id) => document.getElementById(id);
 const grids = {
   withdrawn: el("grid-withdrawn"),
@@ -251,7 +253,24 @@ async function bootstrap() {
   await renderEdge();
 
   bindControls();
+  bindTabs();
   await show(0);
+  initTeaching().catch((err) => {
+    const meta = document.getElementById("teachMeta");
+    if (meta) meta.textContent = "教学模块加载失败：" + err.message;
+  });
+}
+
+function bindTabs() {
+  const tabs = document.querySelectorAll(".tab");
+  for (const tab of tabs) {
+    tab.addEventListener("click", () => {
+      const target = tab.dataset.tab;
+      for (const t of tabs) t.classList.toggle("active", t === tab);
+      document.getElementById("view-audit").hidden = target !== "audit";
+      document.getElementById("view-teaching").hidden = target !== "teaching";
+    });
+  }
 }
 
 function bindControls() {

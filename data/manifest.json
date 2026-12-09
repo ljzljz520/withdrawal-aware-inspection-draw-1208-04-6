@@ -122,5 +122,152 @@
     "maxAbsDeviationPp": 0.0693,
     "withinTolerance": true,
     "offDrum": 0
+  },
+  "teaching": {
+    "schema": "audit-teaching/v1",
+    "framesPerClip": 32,
+    "opsPerSession": 25,
+    "totalOperations": 2000000,
+    "reviewWorkers": 4,
+    "reviewCandidates": 600,
+    "teacherSampleSize": 16,
+    "album": {
+      "name": "teaching-clips.bin",
+      "bytes": 9612,
+      "sha256": "988bb2df8451c1b1b3cab11ab1e3b2f3643765eaf252deb6c6d4b0ec715157e6"
+    },
+    "sampleClipIds": [
+      56973,
+      37926,
+      75184,
+      71082,
+      67828,
+      49930,
+      48269,
+      25980,
+      14430,
+      55013,
+      11060,
+      14152,
+      76613,
+      11562,
+      65829,
+      72496
+    ],
+    "segmentRejection": [
+      {
+        "segment": 0,
+        "sealed": 8064,
+        "rejected": 7424,
+        "restored": 640,
+        "rejectionRate": 0.920635,
+        "paperQuestions": 11
+      },
+      {
+        "segment": 1,
+        "sealed": 7950,
+        "rejected": 7286,
+        "restored": 664,
+        "rejectionRate": 0.916478,
+        "paperQuestions": 11
+      },
+      {
+        "segment": 2,
+        "sealed": 8016,
+        "rejected": 7404,
+        "restored": 612,
+        "rejectionRate": 0.923653,
+        "paperQuestions": 12
+      },
+      {
+        "segment": 3,
+        "sealed": 8005,
+        "rejected": 7377,
+        "restored": 628,
+        "rejectionRate": 0.921549,
+        "paperQuestions": 11
+      },
+      {
+        "segment": 4,
+        "sealed": 7962,
+        "rejected": 7283,
+        "restored": 679,
+        "rejectionRate": 0.91472,
+        "paperQuestions": 11
+      },
+      {
+        "segment": 5,
+        "sealed": 7950,
+        "rejected": 7327,
+        "restored": 623,
+        "rejectionRate": 0.921635,
+        "paperQuestions": 11
+      },
+      {
+        "segment": 6,
+        "sealed": 8056,
+        "rejected": 7412,
+        "restored": 644,
+        "rejectionRate": 0.92006,
+        "paperQuestions": 11
+      },
+      {
+        "segment": 7,
+        "sealed": 8007,
+        "rejected": 7354,
+        "restored": 653,
+        "rejectionRate": 0.918446,
+        "paperQuestions": 11
+      },
+      {
+        "segment": 8,
+        "sealed": 8008,
+        "rejected": 7374,
+        "restored": 634,
+        "rejectionRate": 0.920829,
+        "paperQuestions": 11
+      },
+      {
+        "segment": 9,
+        "sealed": 7982,
+        "rejected": 7330,
+        "restored": 652,
+        "rejectionRate": 0.918316,
+        "paperQuestions": 11
+      }
+    ],
+    "blind": {
+      "replayTimes": 10,
+      "replayItemClipId": 605,
+      "naiveReplayInflationCount": 9,
+      "inflationSources": [
+        {
+          "segment": 2,
+          "clipId": 605,
+          "replays": 10,
+          "uniqueSources": 1,
+          "inflationPp": 90
+        }
+      ],
+      "distinctItems": 10,
+      "distinctMaxDeviationPp": 0.08,
+      "distinctWithinTolerance": true,
+      "tolerancePp": 2
+    },
+    "benchmark": {
+      "rounds": 5,
+      "timingsMs": [
+        979.3,
+        994.7,
+        594.8,
+        618.4,
+        599.5
+      ],
+      "bestMs": 594.8,
+      "medianMs": 618.4,
+      "targetMs": 1500,
+      "medianUnderTarget": true,
+      "pages": 24
+    }
   }
 }

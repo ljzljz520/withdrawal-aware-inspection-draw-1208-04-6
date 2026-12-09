@@ -13,6 +13,10 @@
       <h1>开奖前撤件抽查盘</h1>
       <span class="sub">每场 5 件 / 100 号 · 双情形并排回放</span>
     </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="audit" type="button">抽查回放</button>
+      <button class="tab" data-tab="teaching" type="button">教学选片与答题</button>
+    </nav>
     <div class="checks" id="checks">
       <span class="pill" id="pillInvariant">同源一致性</span>
       <span class="pill" id="pillDistinct">五个不同有效号</span>
@@ -21,6 +25,7 @@
   </header>
 
   <main>
+    <div id="view-audit">
     <section class="controls">
       <div class="nav">
         <button id="prev" title="上一场">← 上一场</button>
@@ -97,6 +102,74 @@
       <span>固定输入 <code>data/inputs.bin</code> · 可核对结果 <code>data/results.bin</code></span>
       <span>seed <code id="masterSeed">—</code></span>
     </footer>
+    </div>
+
+    <div id="view-teaching" hidden>
+      <section class="controls teach-head">
+        <div class="nav">
+          <h2 class="teach-title">教学选片与废标判读练习</h2>
+          <span class="pill" id="pillReview">四核回看</span>
+          <span class="pill" id="pillBlind">盲集份额</span>
+          <span class="pill" id="pillSeek">拖拽误差</span>
+        </div>
+        <div class="seedline" id="teachMeta">加载中…</div>
+      </section>
+
+      <section class="stats teach-paper">
+        <div class="stats-head">
+          <h3>按实际废标率配题 · 两套盲集份额</h3>
+          <span id="blindSummary" class="band-summary">—</span>
+        </div>
+        <table class="segtable">
+          <thead>
+            <tr>
+              <th>号段</th><th>封存件</th><th>最终废标</th><th>错撤恢复</th><th>废标率</th>
+              <th>基础题量</th><th>盲集 A（1 件×10 回放）</th><th>盲集 B（10 独立件）</th><th>卷面题量</th>
+            </tr>
+          </thead>
+          <tbody id="paperBody"></tbody>
+        </table>
+        <p class="edge-note" id="inflationNote"></p>
+      </section>
+
+      <section class="stats teach-album">
+        <div class="stats-head">
+          <h3>候选选片册 · 600 片段（整册一秒半内翻页）</h3>
+          <span class="band-summary" id="albumPageInfo">—</span>
+        </div>
+        <div class="nav album-nav">
+          <button id="albumPrev" type="button">← 上一页</button>
+          <span id="albumPageLabel" class="jump">—</span>
+          <button id="albumNext" type="button">下一页 →</button>
+        </div>
+        <div class="album-grid" id="albumGrid"></div>
+      </section>
+
+      <section class="stats teach-samples">
+        <div class="stats-head">
+          <h3>16 个撤回前后画面相似的抽查样本 · 教师圈选</h3>
+          <span class="band-summary">圈选片段后加入判读练习</span>
+        </div>
+        <div class="sample-grid" id="sampleGrid"></div>
+      </section>
+
+      <section class="stats teach-player" id="playerSection" hidden>
+        <div class="stats-head">
+          <h3>废标判读练习 · 学员视角（答案提交前不可见）</h3>
+          <span class="band-summary" id="playerClipInfo">—</span>
+        </div>
+        <div class="player-board" id="playerBoard"></div>
+        <div class="scrub-row">
+          <input id="scrub" type="range" min="0" max="31" step="1" value="0" />
+          <span class="jump">帧 <code id="frameLabel">00</code> / 31</span>
+        </div>
+        <div class="nav judge-row">
+          <button id="judgeReject" class="judge-btn reject" type="button">判为最终废标</button>
+          <button id="judgeKeep" class="judge-btn keep" type="button">判为保留（含错撤恢复）</button>
+        </div>
+        <div id="revealBox" class="reveal-box" hidden></div>
+      </section>
+    </div>
   </main>
 
   <script type="module" src="/assets/app.js"></script>
