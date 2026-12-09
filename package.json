@@ -1,0 +1,18 @@
+{
+  "name": "withdrawal-audit-draw",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pre-draw withdrawal audit board: 5-of-100 draw, fixed 80,000-session replay, segment fairness checks",
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "verify": "node scripts/verify.mjs",
+    "bench": "node scripts/benchmark.mjs",
+    "serve": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "node --test --test-concurrency=1 test/audit.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

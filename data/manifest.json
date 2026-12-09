@@ -1,0 +1,126 @@
+{
+  "schema": "audit-draw/v1",
+  "generatedAt": "2026-12-09T06:56:44.895Z",
+  "masterSeed": 539365897,
+  "sessions": 80000,
+  "poolSize": 100,
+  "drawSize": 5,
+  "segments": 10,
+  "referenceRate": 0.05,
+  "tolerancePp": 0.35,
+  "files": {
+    "inputs": {
+      "name": "inputs.bin",
+      "bytes": 1520012,
+      "sha256": "8e034043fad020649298f5a02b137fb01ce3c944caee385f133dafdf0b7d7946"
+    },
+    "results": {
+      "name": "results.bin",
+      "bytes": 960012,
+      "sha256": "1ba174230f1222dc115ccbd9c8e4caf809f3b8ebbb7c61317f784995a9c968b1"
+    },
+    "edgeInputs": {
+      "name": "edge-inputs.bin",
+      "bytes": 582,
+      "sha256": "0f2ec31bb9547acf6a713e31dce5928d94ddc71dc8d49e6e8772b0447bf0612c"
+    },
+    "edgeResults": {
+      "name": "edge-results.bin",
+      "bytes": 192,
+      "sha256": "4aeb3d217da53ee9b6227b192faeffd4617d5ea3fb12253e9d1ccaff1f2dec2f"
+    }
+  },
+  "segmentRates": [
+    {
+      "segment": 0,
+      "ids": "1-10",
+      "hits": 39724,
+      "rate": 0.049655,
+      "ratePercent": 4.9655,
+      "deviationPp": -0.0345
+    },
+    {
+      "segment": 1,
+      "ids": "11-20",
+      "hits": 40137,
+      "rate": 0.050171,
+      "ratePercent": 5.0171,
+      "deviationPp": 0.0171
+    },
+    {
+      "segment": 2,
+      "ids": "21-30",
+      "hits": 39446,
+      "rate": 0.049307,
+      "ratePercent": 4.9307,
+      "deviationPp": -0.0693
+    },
+    {
+      "segment": 3,
+      "ids": "31-40",
+      "hits": 39987,
+      "rate": 0.049984,
+      "ratePercent": 4.9984,
+      "deviationPp": -0.0016
+    },
+    {
+      "segment": 4,
+      "ids": "41-50",
+      "hits": 39942,
+      "rate": 0.049927,
+      "ratePercent": 4.9928,
+      "deviationPp": -0.0073
+    },
+    {
+      "segment": 5,
+      "ids": "51-60",
+      "hits": 39961,
+      "rate": 0.049951,
+      "ratePercent": 4.9951,
+      "deviationPp": -0.0049
+    },
+    {
+      "segment": 6,
+      "ids": "61-70",
+      "hits": 39917,
+      "rate": 0.049896,
+      "ratePercent": 4.9896,
+      "deviationPp": -0.0104
+    },
+    {
+      "segment": 7,
+      "ids": "71-80",
+      "hits": 40289,
+      "rate": 0.050361,
+      "ratePercent": 5.0361,
+      "deviationPp": 0.0361
+    },
+    {
+      "segment": 8,
+      "ids": "81-90",
+      "hits": 39693,
+      "rate": 0.049616,
+      "ratePercent": 4.9616,
+      "deviationPp": -0.0384
+    },
+    {
+      "segment": 9,
+      "ids": "91-100",
+      "hits": 39803,
+      "rate": 0.049754,
+      "ratePercent": 4.9754,
+      "deviationPp": -0.0246
+    }
+  ],
+  "checks": {
+    "deepSessions": 79635,
+    "fiveValidSessions": 79635,
+    "shallowSessions": 365,
+    "shallowAllOk": true,
+    "allDistinct": true,
+    "invariantFailures": 0,
+    "maxAbsDeviationPp": 0.0693,
+    "withinTolerance": true,
+    "offDrum": 0
+  }
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>开奖前撤件抽查盘 · 双情形并排回放</title>
+  <link rel="stylesheet" href="/assets/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <h1>开奖前撤件抽查盘</h1>
+      <span class="sub">每场 5 件 / 100 号 · 双情形并排回放</span>
+    </div>
+    <div class="checks" id="checks">
+      <span class="pill" id="pillInvariant">同源一致性</span>
+      <span class="pill" id="pillDistinct">五个不同有效号</span>
+      <span class="pill" id="pillBand">号段偏差</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls">
+      <div class="nav">
+        <button id="prev" title="上一场">← 上一场</button>
+        <label class="jump">
+          场次
+          <input id="sessionInput" type="number" min="1" max="80000" value="1" />
+          <span class="of">/ 80,000</span>
+        </label>
+        <button id="next" title="下一场">下一场 →</button>
+        <button id="random" class="ghost">随机一场</button>
+        <button id="play" class="ghost">自动回放</button>
+      </div>
+      <div class="seedline">
+        <span>drawSeed <code id="seedValue">—</code></span>
+        <span>候选 <code id="candidateCount">—</code> 件</span>
+        <span id="invariantText" class="invariant">—</span>
+      </div>
+    </section>
+
+    <section class="boards">
+      <article class="panel" data-scenario="withdrawn">
+        <div class="panel-head">
+          <h2><span class="tag tag-withdrawn">情形 A</span> 实物临开奖前撤回</h2>
+          <p>该号码在封盘前一刻撤件，已不在鼓内。</p>
+        </div>
+        <div class="grid" id="grid-withdrawn"></div>
+        <ol class="picked" id="picked-withdrawn"></ol>
+      </article>
+
+      <div class="versus" aria-hidden="true">对照</div>
+
+      <article class="panel" data-scenario="never">
+        <div class="panel-head">
+          <h2><span class="tag tag-never">情形 B</span> 从未进入候选池</h2>
+          <p>该号码自始未进池，同样不在鼓内。</p>
+        </div>
+        <div class="grid" id="grid-never"></div>
+        <ol class="picked" id="picked-never"></ol>
+      </article>
+    </section>
+
+    <section class="legend">
+      <span><i class="sw picked"></i>入选</span>
+      <span><i class="sw candidate"></i>在鼓候选</span>
+      <span><i class="sw withdrawn"></i>撤件 / 未入池（同一号码槽位）</span>
+      <span><i class="sw absent"></i>不在本场候选</span>
+    </section>
+
+    <section class="stats">
+      <div class="stats-head">
+        <h3>十个等量号段 · 入选率</h3>
+        <span id="bandAxis" class="band-axis">—</span>
+        <span id="bandSummary" class="band-summary">—</span>
+      </div>
+      <div class="bars" id="bars"></div>
+      <table class="segtable">
+        <thead>
+          <tr><th>号段</th><th>号</th><th>入选次数</th><th>入选率</th><th>相对 5%</th></tr>
+        </thead>
+        <tbody id="segBody"></tbody>
+      </table>
+    </section>
+
+    <section class="edge">
+      <div class="edge-head">
+        <h3>边界情形 · 剩余候选不足五件</h3>
+        <span id="edgeSummary" class="band-summary">—</span>
+      </div>
+      <p class="edge-note">以下为独立的固定夹具（非 8 万场主数据），验证候选少于五件时只列实际件数，不补占位号。</p>
+      <div class="edge-row" id="edgeRow"></div>
+    </section>
+
+    <footer>
+      <span>固定输入 <code>data/inputs.bin</code> · 可核对结果 <code>data/results.bin</code></span>
+      <span>seed <code id="masterSeed">—</code></span>
+    </footer>
+  </main>
+
+  <script type="module" src="/assets/app.js"></script>
+</body>
+</html>

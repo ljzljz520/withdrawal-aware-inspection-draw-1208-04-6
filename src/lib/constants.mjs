@@ -1,0 +1,12 @@
+export const POOL_SIZE = 100;
+export const DRAW_SIZE = 5;
+export const SEGMENT_COUNT = 10;
+export const SEGMENT_SIZE = POOL_SIZE / SEGMENT_COUNT;
+export const REFERENCE_RATE = DRAW_SIZE / POOL_SIZE;
+export const RATE_TOLERANCE_PP = 0.35;
+export const MASTER_SEED = 0x20261209;
+export const SESSIONS = 80000;
+export const BIN_HEADER_INPUTS = "AQI1";
+export const BIN_HEADER_RESULTS = "AQR1";
+export const BIN_HEADER_EDGE = "AQE1";
+export const BIN_HEADER_EDGE_RESULTS = "AQX1";
